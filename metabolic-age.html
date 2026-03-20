@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Метаболический возраст</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .calculator-panel {
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #5d7b9c;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-item input[type="radio"] {
+            width: auto;
+            accent-color: #5d7b9c;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #5d7b9c;
+            color: #000000;
+        }
+
+        .result-panel {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #5d7b9c;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .result-label {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .result-comparison {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(93, 123, 156, 0.2);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid #5d7b9c;
+            color: #5d7b9c;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .info-text {
+            margin-top: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #808080;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Метаболический возраст</h1>
+        <div class="subtitle">Оценка биологического возраста организма</div>
+
+        <div class="calculator-panel">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>ВОЗРАСТ (лет)</label>
+                    <input type="number" id="age" value="35" min="18" max="100">
+                </div>
+
+                <div class="input-group">
+                    <label>ПОЛ</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="gender" id="male" value="male" checked>
+                            <label for="male">Мужской</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="gender" id="female" value="female">
+                            <label for="female">Женский</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>РОСТ (см)</label>
+                    <input type="number" id="height" value="175" min="140" max="220">
+                </div>
+
+                <div class="input-group">
+                    <label>ВЕС (кг)</label>
+                    <input type="number" id="weight" value="75" min="40" max="200">
+                </div>
+
+                <div class="input-group">
+                    <label>ОБХВАТ ТАЛИИ (см)</label>
+                    <input type="number" id="waist" value="85" min="50" max="150">
+                </div>
+
+                <div class="input-group">
+                    <label>УРОВЕНЬ АКТИВНОСТИ</label>
+                    <select id="activity">
+                        <option value="1.2">Минимальная (сидячая работа)</option>
+                        <option value="1.375" selected>Легкая (1-3 тренировки в неделю)</option>
+                        <option value="1.55">Умеренная (3-5 тренировок)</option>
+                        <option value="1.725">Высокая (ежедневные тренировки)</option>
+                        <option value="1.9">Экстремальная (спортсмены)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateMetabolicAge()">РАССЧИТАТЬ</button>
+
+            <div class="result-panel" id="result">
+                <div class="result-row">
+                    <span class="result-label">Ваш хронологический возраст:</span>
+                    <span class="result-value" id="chronoAge">35</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Метаболический возраст:</span>
+                    <span class="result-value" id="metaAge">32</span>
+                </div>
+                
+                <div class="result-comparison" id="comparison">
+                    Ваш метаболический возраст на 3 года меньше хронологического
+                </div>
+
+                <div class="badge" id="badge">Отличный метаболизм</div>
+            </div>
+        </div>
+
+        <div class="info-text">
+            <p>Метаболический возраст показывает, насколько эффективно работает ваш организм по сравнению со средними показателями для вашего хронологического возраста. Рассчитывается на основе базального метаболизма, соотношения мышечной и жировой ткани.</p>
+            <p style="margin-top: 1rem;">Если метаболический возраст меньше хронологического — ваш организм в лучшей форме, чем у среднестатистического человека вашего возраста.</p>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateMetabolicAge() {
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const waist = parseFloat(document.getElementById('waist').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+
+            if (!age || !height || !weight || !waist) {
+                alert('Заполните все поля');
+                return;
+            }
+
+            // Расчет базального метаболизма (формула Миффлина-Сан Жеора)
+            let bmr;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            // Расчет метаболического возраста
+            let metaAge = age;
+
+            // Коррекция по весу (индекс массы тела)
+            const bmi = weight / ((height/100) * (height/100));
+            if (bmi > 25) {
+                metaAge += (bmi - 25) * 0.5;
+            } else if (bmi < 18.5) {
+                metaAge += (18.5 - bmi) * 0.3;
+            }
+
+            // Коррекция по талии
+            const idealWaist = gender === 'male' ? 94 : 80;
+            if (waist > idealWaist) {
+                metaAge += (waist - idealWaist) * 0.2;
+            } else if (waist < idealWaist) {
+                metaAge -= (idealWaist - waist) * 0.1;
+            }
+
+            // Коррекция по активности
+            if (activity > 1.5) {
+                metaAge -= 3;
+            } else if (activity < 1.3) {
+                metaAge += 2;
+            }
+
+            metaAge = Math.round(metaAge);
+            
+            // Ограничения
+            metaAge = Math.max(15, Math.min(100, metaAge));
+
+            // Отображение результатов
+            document.getElementById('chronoAge').textContent = age;
+            document.getElementById('metaAge').textContent = metaAge;
+
+            const diff = age - metaAge;
+            let comparison = '';
+            if (diff > 0) {
+                comparison = `Ваш метаболический возраст на ${diff} ${getYearWord(diff)} меньше хронологического`;
+            } else if (diff < 0) {
+                comparison = `Ваш метаболический возраст на ${Math.abs(diff)} ${getYearWord(Math.abs(diff))} больше хронологического`;
+            } else {
+                comparison = 'Ваш метаболический возраст соответствует хронологическому';
+            }
+            document.getElementById('comparison').textContent = comparison;
+
+            // Бейдж
+            const badge = document.getElementById('badge');
+            if (diff >= 5) {
+                badge.textContent = 'Превосходный метаболизм';
+                badge.style.borderColor = '#5d7b9c';
+                badge.style.color = '#5d7b9c';
+            } else if (diff >= 0) {
+                badge.textContent = 'Хороший метаболизм';
+                badge.style.borderColor = '#5d7b9c';
+                badge.style.color = '#5d7b9c';
+            } else if (diff >= -5) {
+                badge.textContent = 'Метаболизм в норме';
+                badge.style.borderColor = '#ffaa00';
+                badge.style.color = '#ffaa00';
+            } else {
+                badge.textContent = 'Требуется улучшение метаболизма';
+                badge.style.borderColor = '#ff6b6b';
+                badge.style.color = '#ff6b6b';
+            }
+        }
+
+        function getYearWord(years) {
+            if (years % 10 === 1 && years % 100 !== 11) return 'год';
+            if (years % 10 >= 2 && years % 10 <= 4 && (years % 100 < 10 || years % 100 >= 20)) return 'года';
+            return 'лет';
+        }
+
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

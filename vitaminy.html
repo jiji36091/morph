@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Витамины</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .article-content {
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        /* Введение */
+        .intro-box {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 4px solid #5d7b9c;
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        /* Группы */
+        .group-title {
+            font-size: 2rem;
+            color: #5d7b9c;
+            margin: 2.5rem 0 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .group-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Сетка для добавок */
+        .supplements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .supplement-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .supplement-card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.2);
+        }
+
+        .supplement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(93, 123, 156, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .supplement-card:hover::before {
+            opacity: 1;
+        }
+
+        .supplement-name {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .supplement-name span {
+            font-size: 1rem;
+            color: #5d7b9c;
+            margin-left: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .supplement-desc {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .supplement-note {
+            font-size: 0.9rem;
+            color: #5d7b9c;
+            font-style: italic;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed rgba(93, 123, 156, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Специальные блоки */
+        .info-box {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(93, 123, 156, 0.1);
+            border: 1px solid #5d7b9c;
+            border-radius: 8px;
+        }
+
+        .info-box p {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+        }
+
+        .warning-note {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .warning-note p {
+            font-family: 'Montserrat', sans-serif;
+            color: #ff6b6b;
+        }
+
+        /* Строка с иконками */
+        .category-icon {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid #5d7b9c;
+            color: #5d7b9c;
+            font-size: 0.8rem;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 20px;
+            margin-right: 0.5rem;
+        }
+
+        /* Премиум блок */
+        .premium-teaser {
+            margin: 3rem 0 1rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(93, 123, 156, 0.2), rgba(0, 0, 0, 0.3));
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .premium-teaser:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(93, 123, 156, 0.3);
+        }
+
+        .premium-teaser p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .premium-teaser span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .premium-teaser small {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Витамины</h1>
+        <div class="subtitle">Микронутриенты и добавки</div>
+
+        <div class="article-content">
+            <!-- Введение -->
+            <div class="intro-box">
+                <p>Справочник по добавкам: что для чего и как работает.</p>
+            </div>
+
+            <!-- ГРУППА 1: ТРАВЫ И АДАПТОГЕНЫ -->
+            <div class="group-title">Травы и адаптогены 🌿</div>
+            
+            <div class="supplements-grid">
+                <div class="supplement-card">
+                    <div class="supplement-name">Экстракт маки</div>
+                    <div class="supplement-desc">Энергия, либидо, кровоток</div>
+                    <div class="supplement-note">Курс 4–6 месяцев</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Трибулус</div>
+                    <div class="supplement-desc">Либидо, эрекция, тестостерон</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Ашваганда</div>
+                    <div class="supplement-desc">Снижает кортизол, тревогу, улучшает сон и память</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Овес</div>
+                    <div class="supplement-desc">Либидо, влечение</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Крапива</div>
+                    <div class="supplement-desc">Простата, витамины</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Пыльца</div>
+                    <div class="supplement-desc">Тонус, иммунитет</div>
+                </div>
+            </div>
+
+            <!-- ГРУППА 2: МИНЕРАЛЫ -->
+            <div class="group-title">Минералы ⚙️</div>
+            
+            <div class="supplements-grid">
+                <div class="supplement-card">
+                    <div class="supplement-name">Цинк</div>
+                    <div class="supplement-desc">Иммунитет, кожа, инсулин</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Бор</div>
+                    <div class="supplement-desc">Кости, усвоение кальция, половые функции</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Магний</div>
+                    <div class="supplement-desc">Нервы, мышцы, сон</div>
+                </div>
+            </div>
+
+            <!-- ГРУППА 3: ВИТАМИНЫ -->
+            <div class="group-title">Витамины 💊</div>
+            
+            <div class="supplements-grid">
+                <div class="supplement-card">
+                    <div class="supplement-name">Витамин Д</div>
+                    <div class="supplement-desc">Иммунитет, кости, настроение</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Витамин Е</div>
+                    <div class="supplement-desc">Антиоксидант, кожа, репродуктивная система</div>
+                </div>
+            </div>
+
+            <!-- ГРУППА 4: СПЕЦИАЛИЗИРОВАННЫЕ -->
+            <div class="group-title">Специализированные 🧪</div>
+            
+            <div class="supplements-grid">
+                <div class="supplement-card">
+                    <div class="supplement-name">Карбинол (I3C)</div>
+                    <div class="supplement-desc">Снижает эстроген, мастопатия, детокс печени</div>
+                    <div class="supplement-note">Превращается в DIM при нормальной кислотности</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Индал (DIM)</div>
+                    <div class="supplement-desc">Активная форма карбинола, метаболизм эстрогенов</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Шиладжит (мумие)</div>
+                    <div class="supplement-desc">Энергия, адаптоген, минералы, усиливает другие травы</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Тонтант (Тонеон)</div>
+                    <div class="supplement-desc">Комплекс (клевер, кофеин, тирозин, витамины). Для энергии</div>
+                    <div class="supplement-note">Осторожно при давлении и бессоннице</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Витекс</div>
+                    <div class="supplement-desc">Снижает пролактин, женский цикл, ПМС</div>
+                </div>
+
+                <div class="supplement-card">
+                    <div class="supplement-name">Сатива</div>
+                    <div class="supplement-desc">Данных нет (вероятно, масло семян — Омега-3)</div>
+                </div>
+            </div>
+
+            <!-- ИНФОРМАЦИОННЫЙ БЛОК -->
+            <div class="info-box">
+                <p style="margin-bottom: 1rem;"><strong style="color: #5d7b9c;">Важно:</strong></p>
+                <p>• Перед приемом добавок рекомендуется сдать анализы</p>
+                <p>• Начинать с одной добавки, отслеживать эффект 2 недели</p>
+                <p>• Учитывать взаимодействие с другими препаратами</p>
+            </div>
+
+            <!-- ПРЕДУПРЕЖДЕНИЕ -->
+            <div class="warning-note">
+                <p><strong>⚠️ Внимание:</strong> Данная информация носит ознакомительный характер. Перед применением любых добавок проконсультируйтесь у нашего специалиста.</p>
+            </div>
+
+            <!-- Премиум блок -->
+            <div class="premium-teaser" onclick="window.open('https://t.me/Grerkik', '_blank')">
+                <p><span>Больше о витаминах</span> в Telegram</p>
+                <small>Нажмите для перехода в канал</small>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

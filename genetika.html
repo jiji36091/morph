@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Генетика</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .article-content {
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        /* Введение */
+        .intro-box {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .intro-box p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .intro-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Карточка ДНК */
+        .dna-card {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #5d7b9c;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dna-card::before {
+            content: '🧬';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.1;
+        }
+
+        .dna-title {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .dna-list {
+            list-style: none;
+        }
+
+        .dna-list li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .dna-list li::before {
+            content: '🧬';
+            position: absolute;
+            left: 0;
+            opacity: 0.7;
+            font-size: 1rem;
+        }
+
+        .dna-list li strong {
+            color: #5d7b9c;
+        }
+
+        /* Разделитель */
+        .section-divider {
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: rgba(93, 123, 156, 0.3);
+        }
+
+        .section-divider::before {
+            left: 0;
+        }
+
+        .section-divider::after {
+            right: 0;
+        }
+
+        .section-divider span {
+            background: rgba(8, 16, 24, 0.8);
+            padding: 0 2rem;
+            color: #5d7b9c;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* Что гены диктуют */
+        .dictate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .dictate-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+        }
+
+        .dictate-card.yes {
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .dictate-card.no {
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .dictate-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .dictate-card.yes .dictate-title {
+            color: #5d7b9c;
+        }
+
+        .dictate-card.no .dictate-title {
+            color: #ff6b6b;
+        }
+
+        .dictate-list {
+            list-style: none;
+        }
+
+        .dictate-list li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .dictate-card.yes .dictate-list li::before {
+            content: '✓';
+            color: #5d7b9c;
+            position: absolute;
+            left: 0;
+        }
+
+        .dictate-card.no .dictate-list li::before {
+            content: '✗';
+            color: #ff6b6b;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 5 фактов */
+        .facts-title {
+            font-size: 2rem;
+            color: #ffffff;
+            margin: 3rem 0 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            text-align: center;
+        }
+
+        .facts-title span {
+            color: #5d7b9c;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .fact-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.2);
+        }
+
+        .fact-number {
+            font-size: 1rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            opacity: 0.7;
+        }
+
+        .fact-content {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fact-content strong {
+            color: #5d7b9c;
+        }
+
+        .fact-icon {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 2.5rem;
+            opacity: 0.1;
+        }
+
+        /* Блок про бананы */
+        .banana-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.15);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .banana-box p {
+            color: #ffffff;
+        }
+
+        .banana-box strong {
+            color: #5d7b9c;
+            font-size: 1.5rem;
+        }
+
+        /* Эпигенетика */
+        .epigenetics-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #5d7b9c;
+        }
+
+        .epigenetics-title {
+            font-size: 1.5rem;
+            color: #5d7b9c;
+            margin-bottom: 1rem;
+        }
+
+        .epigenetics-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+        }
+
+        .switch-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            font-size: 2rem;
+        }
+
+        /* Темная материя */
+        .dark-dna {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed #5d7b9c;
+        }
+
+        .dark-dna p {
+            font-family: 'Montserrat', sans-serif;
+            color: #808080;
+            font-style: italic;
+        }
+
+        .dark-dna strong {
+            color: #5d7b9c;
+            font-style: normal;
+        }
+
+        /* Глаза */
+        .eyes-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(93, 123, 156, 0.1), rgba(0, 0, 0, 0.3));
+            border: 1px solid #5d7b9c;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .eyes-icon {
+            font-size: 3rem;
+        }
+
+        .eyes-text {
+            flex: 1;
+        }
+
+        .eyes-text p {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        /* Дедушка */
+        .grandfather-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .grandfather-box p {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+            font-size: 1.1rem;
+        }
+
+        .grandfather-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Суть */
+        .essence-box {
+            margin: 3rem 0 1rem;
+            padding: 2.5rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+        }
+
+        .essence-box p {
+            font-size: 1.8rem;
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .essence-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Премиум блок */
+        .premium-teaser {
+            margin: 3rem 0 1rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(93, 123, 156, 0.2), rgba(0, 0, 0, 0.3));
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .premium-teaser:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(93, 123, 156, 0.3);
+        }
+
+        .premium-teaser p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .premium-teaser span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .premium-teaser small {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 700px) {
+            .dictate-grid, .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Генетика</h1>
+        <div class="subtitle">Код жизни</div>
+
+        <div class="article-content">
+            <!-- Введение -->
+            <div class="intro-box">
+                <p>Генетика — это <strong>инструкция по сборке тебя</strong> (ДНК), доставшаяся от мамы и папы.</p>
+            </div>
+
+            <!-- Главное -->
+            <div class="dna-card">
+                <div class="dna-title">Главное:</div>
+                <ul class="dna-list">
+                    <li><strong>Половина генов</strong> от мамы, половина от папы</li>
+                    <li><strong>Сильные гены (доминантные)</strong> перебивают слабые (рецессивные). Карие глаза сильнее голубых</li>
+                    <li><strong>Мутации</strong> — это опечатки в инструкции</li>
+                </ul>
+            </div>
+
+            <!-- Что гены диктуют / не диктуют -->
+            <div class="dictate-grid">
+                <div class="dictate-card yes">
+                    <div class="dictate-title">Что гены диктуют</div>
+                    <ul class="dictate-list">
+                        <li>Цвет глаз</li>
+                        <li>Рост</li>
+                        <li>Группу крови</li>
+                        <li>Склонность к болезням</li>
+                        <li>Частично характер</li>
+                    </ul>
+                </div>
+                <div class="dictate-card no">
+                    <div class="dictate-title">Что НЕ диктуют</div>
+                    <ul class="dictate-list">
+                        <li>Язык</li>
+                        <li>Религию</li>
+                        <li>Привычки</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Разделитель -->
+            <div class="section-divider">
+                <span>5 ФАКТОВ КОРОЧЕ</span>
+            </div>
+
+            <!-- 5 фактов -->
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-number">01</div>
+                    <div class="fact-content"><strong>Мы на 50% бананы</strong> (серьезно, гены совпадают)</div>
+                    <div class="fact-icon">🍌</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">02</div>
+                    <div class="fact-content"><strong>Гены можно включать/выключать</strong> едой и стрессом (эпигенетика)</div>
+                    <div class="fact-icon">🔛</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">03</div>
+                    <div class="fact-content"><strong>98% ДНК — «темная материя»</strong>, ученые хз зачем она</div>
+                    <div class="fact-icon">🌑</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">04</div>
+                    <div class="fact-content"><strong>Глаза могут темнеть с возрастом</strong> — ген включается позже</div>
+                    <div class="fact-icon">👁️</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">05</div>
+                    <div class="fact-content"><strong>Если дед голодал, у внука риск диабета выше</strong> (гены помнят)</div>
+                    <div class="fact-icon">👴</div>
+                </div>
+            </div>
+
+            <!-- Детализация фактов -->
+            <div class="banana-box">
+                <p><strong>50% бананы</strong> — это не шутка. Около половины наших генов совпадают с бананами. Мы вообще совпадаем с шимпанзе на 98%, с мышами на 90%.</p>
+            </div>
+
+            <div class="epigenetics-box">
+                <div class="epigenetics-title">Эпигенетика: включаем и выключаем</div>
+                <div class="epigenetics-text">
+                    Гены — это не приговор. Образ жизни, питание, стресс, сон могут "включать" или "выключать" определенные гены.
+                </div>
+                <div class="switch-icons">
+                    <span>🥦 → 🧬</span>
+                    <span>😨 → 🧬</span>
+                    <span>😴 → 🧬</span>
+                </div>
+            </div>
+
+            <div class="dark-dna">
+                <p><strong>Темная материя ДНК:</strong> 98% нашей ДНК не кодирует белки. Долгое время это называли "мусорной ДНК". Сейчас выясняется, что она управляет работой генов, но многое до сих пор неизвестно.</p>
+            </div>
+
+            <div class="eyes-box">
+                <div class="eyes-icon">👀</div>
+                <div class="eyes-text">
+                    <p>Глаза могут темнеть с возрастом. Например, у многих детей голубые глаза, которые к 3-5 годам становятся карими. Ген "карих глаз" включается позже.</p>
+                </div>
+            </div>
+
+            <div class="grandfather-box">
+                <p><strong>Память генов:</strong> Исследования показали, что если дедушка голодал в детстве, у внуков повышен риск диабета и сердечно-сосудистых заболеваний. Гены "запоминают" стресс предков и передают эту память дальше (эпигенетика).</p>
+            </div>
+
+            <!-- Суть одной фразой -->
+            <div class="essence-box">
+                <p><strong>Суть:</strong> Гены — карта местности. Идешь по ней сам.</p>
+            </div>
+
+            <!-- Премиум блок -->
+            <div class="premium-teaser" onclick="window.open('https://t.me/Grerkik', '_blank')">
+                <p><span>Больше о генетике</span> в платной версии</p>
+                <small>Нажмите для перехода в Telegram</small>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

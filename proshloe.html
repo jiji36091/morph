@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Прошлое</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .article-content {
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        /* Части */
+        .part-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid #5d7b9c;
+            color: #5d7b9c;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin: 2rem 0 1rem;
+        }
+
+        .part-title {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .part-title span {
+            color: #5d7b9c;
+        }
+
+        /* Карточки для пунктов */
+        .point-card {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .point-card:hover {
+            transform: translateX(5px);
+            background: rgba(93, 123, 156, 0.1);
+        }
+
+        .point-number {
+            font-size: 1rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .point-title {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .point-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            line-height: 1.8;
+        }
+
+        .point-text strong {
+            color: #5d7b9c;
+        }
+
+        /* Мозг и время */
+        .brain-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.15);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+        }
+
+        .brain-box p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-style: italic;
+        }
+
+        /* Незакрытые гештальты */
+        .gestalt-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px dashed #5d7b9c;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gestalt-box::before {
+            content: '⏳';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        /* Фильтр реальности */
+        .glasses-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .glasses-icon {
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .glasses-text {
+            flex: 1;
+        }
+
+        .glasses-text p {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+        }
+
+        .glasses-example {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 3px solid #5d7b9c;
+        }
+
+        /* Фантомные боли */
+        .phantom-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #ff6b6b;
+        }
+
+        .phantom-title {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Триггеры */
+        .trigger-def {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 4px solid #5d7b9c;
+            font-size: 1.2rem;
+        }
+
+        .trigger-example {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trigger-before {
+            flex: 1;
+            padding: 1.5rem;
+            background: rgba(93, 123, 156, 0.05);
+        }
+
+        .trigger-after {
+            flex: 1;
+            padding: 1.5rem;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .trigger-arrow {
+            font-size: 2rem;
+            color: #5d7b9c;
+            display: flex;
+            align-items: center;
+        }
+
+        .trigger-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 2rem 0;
+        }
+
+        .trigger-item {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .trigger-item:hover {
+            border-color: #5d7b9c;
+            transform: scale(1.02);
+        }
+
+        .trigger-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .trigger-item p {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+        }
+
+        .brain-pathway {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .pathway-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .pathway-item .arrow {
+            font-size: 2rem;
+            color: #5d7b9c;
+        }
+
+        /* Мостик */
+        .bridge-box {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.15);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .card-metaphor {
+            margin: 2rem 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 150px;
+            height: 200px;
+            background: rgba(8, 16, 24, 0.8);
+            border: 1px solid #5d7b9c;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .example-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .example-box .person {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .example-box .trigger {
+            color: #ffaa00;
+        }
+
+        .example-box .reaction {
+            color: #ff6b6b;
+        }
+
+        /* Правила */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .rule-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .rule-card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-5px);
+        }
+
+        .rule-number {
+            font-size: 1.2rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .rule-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .rule-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            line-height: 1.7;
+        }
+
+        .grounding-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .grounding-list li {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .grounding-list li::before {
+            content: '✓';
+            color: #5d7b9c;
+            position: absolute;
+            left: 0;
+        }
+
+        .avoidance-note {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b;
+        }
+
+        /* Суть */
+        .essence-box {
+            margin: 3rem 0 1rem;
+            padding: 2.5rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+        }
+
+        .essence-box p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .essence-box strong {
+            color: #5d7b9c;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 800px) {
+            .rules-grid, .trigger-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 1.5rem;
+            }
+            .rules-grid, .trigger-list {
+                grid-template-columns: 1fr;
+            }
+            .trigger-example {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Прошлое</h1>
+        <div class="subtitle">Как воспоминания формируют настоящее</div>
+
+        <div class="article-content">
+            <!-- ЧАСТЬ 1: ПРОШЛОЕ -->
+            <div class="part-badge">Часть 1</div>
+            <div class="part-title">Прошлое: <span>почему оно не уходит?</span></div>
+
+            <p style="font-family: 'Montserrat', sans-serif; color: #a0b0c0; margin-bottom: 2rem;">
+                Обычный человек думает: «Прошлое — это то, что уже кончилось». Мозг думает иначе: «Прошлое — это опыт, который может пригодиться, чтобы выжить сейчас».
+            </p>
+
+            <!-- 1. Мозг не видит разницы -->
+            <div class="point-card">
+                <div class="point-number">01</div>
+                <div class="point-title">Мозг не видит разницы между «вчера» и «сейчас»</div>
+                <div class="point-text">
+                    Когда вы вспоминаете обиду десятилетней давности, мозг выделяет те же гормоны стресса (кортизол, адреналин), что и в момент самой обиды. <strong>Для тела воспоминание = реальность.</strong>
+                </div>
+                <div class="brain-box" style="margin-top: 1.5rem;">
+                    <p>Поэтому прошлое болит. Оно не в архиве — оно в теле и реакциях.</p>
+                </div>
+            </div>
+
+            <!-- 2. Незакрытые гештальты -->
+            <div class="point-card">
+                <div class="point-number">02</div>
+                <div class="point-title">Незакрытые гештальты</div>
+                <div class="point-text">
+                    Мозг устроен так: он должен доделывать дела. Если событие произошло, но вы не отреагировали так, как хотели (не дали сдачи, не сказали, не сделали), мозг оставляет это в папке <strong>«важное, требует внимания»</strong>.
+                </div>
+                <div class="gestalt-box" style="margin-top: 1.5rem;">
+                    <p style="font-family: 'Montserrat', sans-serif; color: #c0d0e0;">И вы будете возвращаться к этому мыслями. Годами. Пока не «закроете» — либо действием сейчас, либо переосмыслением.</p>
+                </div>
+            </div>
+
+            <!-- 3. Фильтр реальности -->
+            <div class="point-card">
+                <div class="point-number">03</div>
+                <div class="point-title">Прошлое — это фильтр реальности</div>
+                <div class="glasses-box">
+                    <div class="glasses-icon">👓</div>
+                    <div class="glasses-text">
+                        <p>Вы смотрите на мир через очки, которые вам выдали в детстве.</p>
+                    </div>
+                </div>
+                <div class="point-text">
+                    Если в этих очках мир опасен, вы будете везде искать опасность. Если в очках «меня все бросают», вы будете находить подтверждения в любых отношениях.
+                </div>
+                <div class="glasses-example">
+                    <p><strong style="color: #5d7b9c;">Важно:</strong> Прошлое не уходит, потому что оно стало линзой. А линзу снять нельзя — можно только поменять диоптрии.</p>
+                </div>
+            </div>
+
+            <!-- 4. Фантомные боли -->
+            <div class="point-card">
+                <div class="point-number">04</div>
+                <div class="point-title">Фантомные боли</div>
+                <div class="point-text">
+                    Бывает, что человека уже нет в вашей жизни, травма прошла, а боль есть. Как у ампутированных: ноги нет, а болит. Мозг продолжает посылать сигналы в пустоту.
+                </div>
+                <div class="phantom-box" style="margin-top: 1.5rem;">
+                    <div class="phantom-title">Фантомная боль</div>
+                    <p style="font-family: 'Montserrat', sans-serif; color: #a0b0c0;">Сигналы идут, хотя источника уже нет.</p>
+                </div>
+            </div>
+
+            <!-- ЧАСТЬ 2: ТРИГГЕРЫ -->
+            <div class="part-badge" style="margin-top: 3rem;">Часть 2</div>
+            <div class="part-title">Триггеры: <span>что это и как работают</span></div>
+
+            <div class="trigger-def">
+                <p><strong style="color: #5d7b9c;">Триггер</strong> (от англ. trigger — спусковой крючок) — это событие, которое выстреливает старую реакцию.</p>
+            </div>
+
+            <!-- 1. Как это выглядит -->
+            <div class="point-card">
+                <div class="point-number">01</div>
+                <div class="point-title">Как это выглядит в жизни</div>
+                <div class="trigger-example">
+                    <div class="trigger-before">
+                        <p style="color: #5d7b9c;">Было:</p>
+                        <p>Идет человек по улице, солнышко, всё хорошо.</p>
+                    </div>
+                    <div class="trigger-arrow">→</div>
+                    <div class="trigger-after">
+                        <p style="color: #ff6b6b;">Стало:</p>
+                        <p>Вдруг слышит запах одеколона — и всё, настроение упало, внутри тревога, хочется плакать или бежать.</p>
+                    </div>
+                </div>
+                <div class="point-text" style="margin-top: 1rem;">
+                    <p><strong>Почему?</strong> Потому что 20 лет назад так пах обидчик. Мозг уловил знакомый сигнал, сверился с картотекой: «О! Это из той опасной ситуации! Включаем тревогу!»</p>
+                    <p style="margin-top: 1rem; color: #5d7b9c;">Сознание не успевает. Реакция включается раньше, чем вы поняли, что случилось.</p>
+                </div>
+            </div>
+
+            <!-- 2. Триггером может быть что угодно -->
+            <div class="point-card">
+                <div class="point-number">02</div>
+                <div class="point-title">Триггером может быть что угодно</div>
+                <div class="trigger-list">
+                    <div class="trigger-item">
+                        <div class="trigger-icon">👃</div>
+                        <p>Запах (пирожков — бабушка, бензина — авария)</p>
+                    </div>
+                    <div class="trigger-item">
+                        <div class="trigger-icon">👂</div>
+                        <p>Звук (хлопок двери, мелодия, тон голоса)</p>
+                    </div>
+                    <div class="trigger-item">
+                        <div class="trigger-icon">💬</div>
+                        <p>Слово или интонация</p>
+                    </div>
+                    <div class="trigger-item">
+                        <div class="trigger-icon">🤲</div>
+                        <p>Прикосновение</p>
+                    </div>
+                    <div class="trigger-item">
+                        <div class="trigger-icon">📅</div>
+                        <p>Определенное время года или дата</p>
+                    </div>
+                    <div class="trigger-item">
+                        <div class="trigger-icon">🎨</div>
+                        <p>Цвет, свет, вкус</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Почему триггеры такие сильные -->
+            <div class="point-card">
+                <div class="point-number">03</div>
+                <div class="point-title">Почему триггеры такие сильные?</div>
+                <div class="brain-pathway">
+                    <div class="pathway-item">
+                        <div>👃 Запах</div>
+                    </div>
+                    <div class="pathway-item arrow">→</div>
+                    <div class="pathway-item">
+                        <div style="color: #ff6b6b;">Лимбическая система</div>
+                        <div style="font-size: 0.9rem;">(эмоции)</div>
+                    </div>
+                    <div class="pathway-item arrow">↯</div>
+                    <div class="pathway-item">
+                        <div style="color: #808080;">Кора мозга</div>
+                        <div style="font-size: 0.9rem;">(логика)</div>
+                    </div>
+                </div>
+                <div class="point-text" style="margin-top: 1rem;">
+                    <p>Потому что они идут не через кору головного мозга (логику), а через лимбическую систему (эмоции). Сигнал идет в обход разума.</p>
+                    <p style="margin-top: 1rem;"><strong>Поэтому бесполезно говорить себе в моменте:</strong> «Да это ерунда, успокойся». Вы уже горите. Сначала надо потушить пожар, а потом разбираться, кто спички бросил.</p>
+                </div>
+            </div>
+
+            <!-- ЧАСТЬ 3: КАК ЭТО СВЯЗАНО -->
+            <div class="part-badge" style="margin-top: 3rem;">Часть 3</div>
+            <div class="part-title">Как это связано: <span>прошлое и триггеры</span></div>
+
+            <div class="bridge-box">
+                <p>Триггер — это мостик из настоящего в прошлое.</p>
+            </div>
+
+            <div class="card-metaphor">
+                <div class="card">
+                    <div class="card-icon">📇</div>
+                    <div class="card-label">Событие</div>
+                    <div class="card-value">"Унижение"</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">😨</div>
+                    <div class="card-label">Эмоция</div>
+                    <div class="card-value">Страх, стыд</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🫀</div>
+                    <div class="card-label">Тело</div>
+                    <div class="card-value">Ком в горле</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👃</div>
+                    <div class="card-label">Запах</div>
+                    <div class="card-value">Одеколон</div>
+                </div>
+            </div>
+
+            <div class="point-text" style="margin: 2rem 0;">
+                <p>Прошлое хранится в мозге как набор карточек. На каждой карточке: событие + эмоция + телесное ощущение + запах/звук/картинка.</p>
+                <p style="margin-top: 1rem;">Когда сейчас происходит что-то похожее (даже отдаленно), мозг достает всю карточку целиком. Вы чувствуете не то, что сейчас, а то, что вы чувствовали тогда.</p>
+            </div>
+
+            <!-- Пример -->
+            <div class="example-box">
+                <p><span class="person">Ребенка</span> в школе унижали за то, что он медленно говорит.</p>
+                <p style="margin-top: 1rem;">Сейчас <span class="trigger">начальник говорит</span>: «Ты можешь побыстрее?»</p>
+                <p style="margin-top: 1rem;"><span class="reaction">Взрослый человек</span> впадает в ступор, немеет, хочет провалиться сквозь землю.</p>
+                <p style="margin-top: 1rem; color: #5d7b9c;">Разум говорит: «Это же просто начальник!»</p>
+                <p style="color: #ff6b6b;">Тело помнит: «Это опасно, спасайся».</p>
+            </div>
+
+            <!-- ЧАСТЬ 4: ТРИ ПРАВИЛА -->
+            <div class="part-badge" style="margin-top: 3rem;">Часть 4</div>
+            <div class="part-title">Три правила, <span>как с этим жить</span></div>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-number">01</div>
+                    <div class="rule-title">Отделить «тогда» от «сейчас»</div>
+                    <div class="rule-text">
+                        <p>В моменте триггера спросить себя:</p>
+                        <ul style="list-style: none; margin-top: 1rem;">
+                            <li style="margin-bottom: 0.5rem;">• Что именно случилось?</li>
+                            <li style="margin-bottom: 0.5rem;">• Это похоже на то, что было в детстве? Или это другая ситуация?</li>
+                            <li style="margin-bottom: 0.5rem;">• Мне реально угрожает опасность или просто напоминает?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">02</div>
+                    <div class="rule-title">Тело помнит — телом и выводить</div>
+                    <div class="rule-text">
+                        <p>Если накрыло, разговаривать бесполезно. Надо:</p>
+                        <ul class="grounding-list" style="margin-top: 1rem;">
+                            <li>Умыться холодной водой</li>
+                            <li>Потопать ногами (вернуться в тело)</li>
+                            <li>Подышать</li>
+                            <li>Заземлиться: посмотреть на 5 предметов вокруг, назвать их вслух</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-number">03</div>
+                    <div class="rule-title">Триггеры не лечатся избеганием</div>
+                    <div class="rule-text">
+                        <p>Многие думают: «Не буду ходить туда, где могут быть триггеры». Не работает. Мир непредсказуем.</p>
+                        <div class="avoidance-note">
+                            <p>Работает только одно: когда триггер сработал, но вы не разрушились. Мозг переписывает карточку: «Ага, запах тот же, но никто не умер. Значит, не всегда опасно».</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СУТЬ ОДНОЙ ФРАЗОЙ -->
+            <div class="essence-box">
+                <p><strong>Суть одной фразой</strong></p>
+                <p style="margin-top: 1rem;">Прошлое — это карта, по которой вы ориентируетесь, но если карта старая, вы будете натыкаться на стены, которых уже нет. Триггеры — это моменты, когда карта подменяет реальность.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

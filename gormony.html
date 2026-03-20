@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Гормоны</title>
+    
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Фиксированный фон с частицами */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 3rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+        }
+
+        /* Введение */
+        .intro {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            border-left: 3px solid #5d7b9c;
+            background: rgba(8, 16, 24, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 0 20px 20px 0;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #e0e0e0;
+        }
+
+        /* Разделы с гормонами */
+        .hormone-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .hormone-section:hover {
+            border-color: #5d7b9c;
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hormone-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #5d7b9c;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        .hormone-content {
+            font-family: 'Montserrat', sans-serif;
+            color: #d0d0d0;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .hormone-content p {
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background: rgba(93, 123, 156, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-style: italic;
+            border-left: 2px solid #5d7b9c;
+        }
+
+        .fact-list {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .fact-list li {
+            margin-bottom: 0.8rem;
+            color: #c0c0c0;
+        }
+
+        .fact-list strong {
+            color: #5d7b9c;
+        }
+
+        .example {
+            color: #a0b0c0;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .example::before {
+            content: '📌';
+            margin-right: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .stats {
+            background: rgba(93, 123, 156, 0.15);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            color: #5d7b9c;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stats-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .fact-card {
+            background: rgba(8, 16, 24, 0.6);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            border-color: #5d7b9c;
+            transform: scale(1.02);
+        }
+
+        .fact-card strong {
+            color: #5d7b9c;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hormone-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← Вернуться</a>
+        
+        <h1><span>MORPHO</span> / Гормоны</h1>
+        <div class="subtitle">Химия нашего тела</div>
+        
+        <!-- Введение -->
+        <div class="intro">
+            <p>Вершина айсберга, введение</p>
+            <p>Гормоны — это средство организма передавать приказ отдельному органу, части тела или клеткам. Гормоны — переключатели состояния. Мастерство владения гормональной игрой своего организма суть есть настоящее подлинное управление собой. Именно они реализует изменение настроения, состояние тонуса нервной системы, мышечного и жирового состава тела, минерализацией и роста костей в длину, психологические изменения в организме. Изменения баланса гормонов всегда приводит к структурному изменению тела и психики.</p>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="stats">
+            <span class="stats-number">170+</span>
+            <span class="stats-text">гормонов существует в организме человека</span>
+            <div style="margin-top: 1rem; font-size: 1.2rem;">В первом курсе изучим <span style="color: #5d7b9c; font-weight: 700;">20</span> гормонов</div>
+        </div>
+        
+        <!-- Тестостерон -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Тестостерон</h2>
+            <div class="hormone-content">
+                <p>Это главный мужской гормон, который делает мужчину мужчиной. Благодаря ему растут мышцы, появляются волосы на лице и теле, становится низким голосом и появляется интерес к сексу. Он дает силу, уверенность в себе и желание действовать. У женщин он тоже есть, но совсем немного.</p>
+            </div>
+        </div>
+        
+        <!-- Дофамин -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Дофамин</h2>
+            <div class="hormone-content">
+                <p>Вырабатывается дофамин, мозг сигнализирует что награда уже близко. Мотивирует прилагать усилия, чтобы достичь цели. Под воздействием дофамина возникают новые нейронные связи, благодаря которым испытываем положительные эмоции.</p>
+                <div class="example">Создает приятное чувство когда вы находите способ удовлетворить потребность — к примеру: выиграть игру, купить дорогую вещь на которую копили долгое время, вкусно покушать</div>
+            </div>
+        </div>
+        
+        <!-- Серотонин -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Серотонин</h2>
+            <div class="hormone-content">
+                <p>Серотонин вызывает у вас положительные эмоции когда вы самоутверждаетесь в обществе. Чтобы выжить вашим предкам было необходимо отстаивать свой статус, но при этом избежать конфликтов, поэтому нам достался мозг который заставляет нас постоянно сравнивать себя с другими и вознаграждать приятным чувством гордости, когда мы оказываемся на вершине социальной лестнице.</p>
+                <div class="example">Начинает вырабатывается когда вы ощущаете социальную значимость</div>
+                <div class="highlight">Униженный в природе один раз — унижен до конца</div>
+            </div>
+        </div>
+        
+        <!-- Эндорфин -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Эндорфин</h2>
+            <div class="hormone-content">
+                <p>Эндорфин выделяется на болевые ощущения. Он маскирует боль на несколько минут чтобы раненое животное смогло добраться до безопасного места. Затем он перестает вырабатываться потому что боль — это ценная информация. Эволюция наградила вас эндорфином для чрезвычайных ситуаций, а не для того чтобы вы причиняли себе боль. Смех и физические нагрузки стимулируют синтез этого гормона.</p>
+                <div class="example">Смягчает боль, маскируя чувством эйфории</div>
+            </div>
+        </div>
+        
+        <!-- Окситоцин -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Окситоцин</h2>
+            <div class="hormone-content">
+                <p>Окситоцин вырабатывается когда устанавливаем с кем-то доверительные отношения, а также во время прикосновений. Он мотивирует млекопитающих объединяться в группы ради общей безопасности. Под влиянием окситоцина формируются новые нейронные пути, из-за чего в последствии мы больше доверяем окружающим. Доверие всем и каждому не способствует выживанию.</p>
+                <div class="example">Гормон доверия, позволяющий чувствовать себя в безопасности. Вырабатывается от секса и после него, вырабатывается также от приятного и вежливого приветствия в каком либо заведении.</div>
+            </div>
+        </div>
+        
+        <!-- Кортизол -->
+        <div class="hormone-section">
+            <h2 class="hormone-title">Кортизол</h2>
+            <div class="hormone-content">
+                <p>Кортизол направляет внимание на внутреннюю или внешнюю угрозу. Ощущение тревоги и страха мотивирует вас действовать быстро, чтобы ликвидировать опасность. Кортизол сигнализирует о негативных эмоциях (разочарование). Если вам не удается получить желаемое, кортизол предупреждает вас: прекратите тратить энергию на бесплодные попытки!</p>
+                <div class="example">Предупреждает вас о потенциальных угрозах. Например: пытаетесь научиться делать сальто без результата, долгое время не получается выучить информацию — выделяется кортизол.</div>
+                <div class="highlight">Факт: кортизол вызывает отеки, проблемы с когнитивными способностями, проблемы с эрекцией.</div>
+            </div>
+        </div>
+        
+        <!-- 7 фактов о гормонах -->
+        <h2 style="font-size: 2rem; margin: 3rem 0 1.5rem; color: #ffffff;">7 фактов о гормонах</h2>
+        
+        <div class="facts-grid">
+            <div class="fact-card">
+                <strong>Факт 1</strong>
+                <p>Ледяной душ в начале дня способствует уменьшению кортизола на оставшийся день. Снижение идут из-за резкого повышения — кортизол выплескивается, а после душа ощущение победы: "ура, мы выжили", соответственно кортизол падает.</p>
+            </div>
+            
+            <div class="fact-card">
+                <strong>Факт 2</strong>
+                <p>Кортизол снижает либидо и эрекцию, при дисбалансе влияет на интеллектуальные способности.</p>
+            </div>
+            
+            <div class="fact-card">
+                <strong>Факт 3</strong>
+                <p>Если кортизола недостаточно утром, состояние будет без бодрствования. Рекомендуется вставать в холодных условиях, на жестком месте, засыпать в тепле.</p>
+            </div>
+            
+            <div class="fact-card">
+                <strong>Факт 4</strong>
+                <p>Кортизол снижается дыхательными практиками, смехом, достижениями.</p>
+            </div>
+            
+            <div class="fact-card">
+                <strong>Факт 5</strong>
+                <p>Ледяная вода на мошонку от 30 секунд до одной минуты способствует увеличению эрекции и в некоторых случаях тестостерона.</p>
+            </div>
+            
+            <div class="fact-card">
+                <strong>Факт 6</strong>
+                <p>Воздержание повышает тестостерон, НО у каждого мужчины свой цикл воздержания: кому-то достаточно от 7 до 15 дней, а для кого-то 30 дней это норма.</p>
+            </div>
+            
+            <div class="fact-card" style="grid-column: span 2;">
+                <strong>Факт 7</strong>
+                <p>Тестостерон можно повысить без бадов.</p>
+            </div>
+        </div>
+        
+        <!-- Заключение -->
+        <div style="margin: 4rem 0 2rem; padding: 2rem; background: rgba(93, 123, 156, 0.1); border-radius: 15px; text-align: center;">
+            <p style="font-size: 1.3rem; font-style: italic;">"Понимание гормонов — ключ к управлению своей жизнью"</p>
+        </div>
+        
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        const particlesContainer = document.getElementById('particles');
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 5 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            
+            const duration = Math.random() * 15 + 15;
+            particle.style.animation = `float ${duration}s linear infinite`;
+            
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                25% { transform: translateY(-50px) translateX(25px); opacity: 0.2; }
+                50% { transform: translateY(-100px) translateX(50px); opacity: 0.15; }
+                75% { transform: translateY(-150px) translateX(25px); opacity: 0.1; }
+                100% { transform: translateY(-200px) translateX(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        setInterval(createParticle, 300);
+    </script>
+</body>
+</html>

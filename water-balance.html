@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Водный баланс</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .calculator-panel {
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #5d7b9c;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #5d7b9c;
+            color: #000000;
+        }
+
+        .result-panel {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #5d7b9c;
+        }
+
+        .result-value {
+            font-size: 3.5rem;
+            color: #5d7b9c;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value span {
+            font-size: 1.2rem;
+            color: #808080;
+        }
+
+        .result-detail {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        .recommendation {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+        }
+
+        .recommendation h3 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .recommendation ul {
+            list-style: none;
+        }
+
+        .recommendation li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .recommendation li::before {
+            content: '•';
+            color: #5d7b9c;
+            position: absolute;
+            left: 0;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Водный баланс</h1>
+        <div class="subtitle">Расчет индивидуальной нормы потребления воды</div>
+
+        <div class="calculator-panel">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>ВЕС (кг)</label>
+                    <input type="number" id="weight" value="70" min="40" max="200">
+                </div>
+
+                <div class="input-group">
+                    <label>ВОЗРАСТ (лет)</label>
+                    <input type="number" id="age" value="30" min="18" max="100">
+                </div>
+
+                <div class="input-group">
+                    <label>ПОЛ</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="gender" id="male" value="male" checked>
+                            <label for="male">Мужской</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="gender" id="female" value="female">
+                            <label for="female">Женский</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>ФИЗИЧЕСКАЯ АКТИВНОСТЬ</label>
+                    <select id="activity">
+                        <option value="1">Минимальная (сидячая работа)</option>
+                        <option value="1.2" selected>Умеренная (3-5 тренировок в неделю)</option>
+                        <option value="1.5">Высокая (ежедневные тренировки)</option>
+                        <option value="2">Экстремальная (спортсмены)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>КЛИМАТ</label>
+                    <select id="climate">
+                        <option value="1">Умеренный</option>
+                        <option value="1.1" selected>Жаркий</option>
+                        <option value="0.9">Холодный</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateWater()">РАССЧИТАТЬ</button>
+
+            <div class="result-panel" id="result">
+                <div class="result-value" id="waterAmount">2.5 <span>литра</span></div>
+                <div class="result-detail" id="waterDetail">≈ 10 стаканов в день</div>
+            </div>
+
+            <div class="recommendation">
+                <h3>Рекомендации по потреблению</h3>
+                <ul id="recommendations">
+                    <li>Пейте первый стакан воды сразу после пробуждения</li>
+                    <li>Распределите равномерно в течение дня</li>
+                    <li>Увеличьте потребление в жаркую погоду и при физических нагрузках</li>
+                    <li>Ограничьте потребление за 1-2 часа до сна</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateWater() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const age = parseFloat(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            const climate = parseFloat(document.getElementById('climate').value);
+
+            if (!weight) {
+                alert('Введите вес');
+                return;
+            }
+
+            // Базовая норма: 30-35 мл на кг веса
+            let baseWater = weight * 0.033; // в литрах
+
+            // Коррекция по возрасту
+            if (age > 50) {
+                baseWater *= 0.95; // с возрастом потребность немного снижается
+            } else if (age < 25) {
+                baseWater *= 1.05; // молодым нужно немного больше
+            }
+
+            // Коррекция по полу
+            if (gender === 'female') {
+                baseWater *= 0.95; // женщинам немного меньше
+            }
+
+            // Коррекция по активности
+            baseWater *= activity;
+
+            // Коррекция по климату
+            baseWater *= climate;
+
+            // Округляем до 0.1
+            const finalWater = Math.round(baseWater * 10) / 10;
+
+            document.getElementById('waterAmount').innerHTML = finalWater + ' <span>литра</span>';
+            
+            const glasses = Math.round(finalWater / 0.25);
+            document.getElementById('waterDetail').textContent = `≈ ${glasses} стаканов в день`;
+
+            // Персональные рекомендации
+            const recList = document.getElementById('recommendations');
+            let recommendations = [
+                'Пейте первый стакан воды сразу после пробуждения',
+                'Распределите равномерно в течение дня'
+            ];
+
+            if (activity > 1.2) {
+                recommendations.push(`При вашем уровне активности дополнительно пейте 0.5-1 литр во время тренировок`);
+            }
+
+            if (climate > 1) {
+                recommendations.push('В жаркую погоду увеличьте потребление на 0.5-1 литр');
+            }
+
+            if (finalWater > 3) {
+                recommendations.push('Высокая норма воды — обязательно восполняйте электролиты');
+            }
+
+            if (finalWater < 2) {
+                recommendations.push('Старайтесь пить небольшими порциями в течение дня');
+            }
+
+            recommendations.push('Ограничьте потребление за 1-2 часа до сна');
+
+            recList.innerHTML = recommendations.map(r => `<li>${r}</li>`).join('');
+        }
+
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

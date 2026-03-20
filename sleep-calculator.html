@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Калькулятор сна</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .calculator-panel {
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            border-color: #5d7b9c;
+            background: rgba(93, 123, 156, 0.2);
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #5d7b9c;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #5d7b9c;
+            color: #000000;
+        }
+
+        .result-panel {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .result-title {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .time-card {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .time-card:hover {
+            border-color: #5d7b9c;
+        }
+
+        .time-card .cycle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: #5d7b9c;
+            margin-bottom: 0.3rem;
+        }
+
+        .time-card .time {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .time-card .period {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: #808080;
+            margin-top: 0.3rem;
+        }
+
+        .info-text {
+            margin-top: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #808080;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Калькулятор фаз сна</h1>
+        <div class="subtitle">Пробуждение в правильную фазу</div>
+
+        <div class="calculator-panel">
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="setMode('wakeup')">ВРЕМЯ ПРОБУЖДЕНИЯ</button>
+                <button class="mode-btn" onclick="setMode('bedtime')">ВРЕМЯ ОТБОЯ</button>
+            </div>
+
+            <div id="wakeupMode">
+                <div class="input-group">
+                    <label>В КОТОРОМ ЧАСУ ВЫ ХОТИТЕ ПРОСНУТЬСЯ?</label>
+                    <input type="time" id="wakeupTime" value="07:00">
+                </div>
+            </div>
+
+            <div id="bedtimeMode" style="display: none;">
+                <div class="input-group">
+                    <label>ВО СКОЛЬКО ВЫ ПЛАНИРУЕТЕ ЛЕЧЬ?</label>
+                    <input type="time" id="bedtimeTime" value="23:00">
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateSleep()">РАССЧИТАТЬ</button>
+
+            <div class="result-panel" id="result">
+                <div class="result-title" id="resultTitle">Идеальное время для засыпания</div>
+                <div class="time-grid" id="timeGrid">
+                    <!-- Заполняется скриптом -->
+                </div>
+                
+                <div class="info-text" id="sleepInfo">
+                    <p>Полный цикл сна длится около 90 минут. Пробуждение в конце цикла обеспечивает бодрость. Представленные варианты учитывают время на засыпание (около 15 минут).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'wakeup';
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (mode === 'wakeup') {
+                document.getElementById('wakeupMode').style.display = 'block';
+                document.getElementById('bedtimeMode').style.display = 'none';
+                document.getElementById('resultTitle').textContent = 'Идеальное время для засыпания';
+            } else {
+                document.getElementById('wakeupMode').style.display = 'none';
+                document.getElementById('bedtimeMode').style.display = 'block';
+                document.getElementById('resultTitle').textContent = 'Идеальное время для пробуждения';
+            }
+        }
+
+        function calculateSleep() {
+            const cycleLength = 90; // минут
+            const fallAsleepTime = 15; // минут на засыпание
+            
+            let times = [];
+            let title = '';
+
+            if (currentMode === 'wakeup') {
+                const wakeupStr = document.getElementById('wakeupTime').value;
+                if (!wakeupStr) return;
+                
+                const [hours, minutes] = wakeupStr.split(':').map(Number);
+                let wakeupDate = new Date();
+                wakeupDate.setHours(hours, minutes, 0);
+                
+                // Рассчитываем 4 варианта времени отбоя
+                for (let i = 1; i <= 4; i++) {
+                    let bedtimeDate = new Date(wakeupDate.getTime() - (cycleLength * i + fallAsleepTime) * 60000);
+                    times.push(bedtimeDate);
+                }
+                
+                title = 'Ложитесь спать в:';
+            } else {
+                const bedtimeStr = document.getElementById('bedtimeTime').value;
+                if (!bedtimeStr) return;
+                
+                const [hours, minutes] = bedtimeStr.split(':').map(Number);
+                let bedtimeDate = new Date();
+                bedtimeDate.setHours(hours, minutes, 0);
+                
+                // Рассчитываем 4 варианта времени пробуждения
+                for (let i = 1; i <= 4; i++) {
+                    let wakeupDate = new Date(bedtimeDate.getTime() + (cycleLength * i) * 60000);
+                    times.push(wakeupDate);
+                }
+                
+                title = 'Проснитесь в:';
+            }
+
+            // Форматируем и отображаем результаты
+            const timeGrid = document.getElementById('timeGrid');
+            timeGrid.innerHTML = '';
+
+            times.forEach((time, index) => {
+                const hours = time.getHours().toString().padStart(2, '0');
+                const minutes = time.getMinutes().toString().padStart(2, '0');
+                
+                const card = document.createElement('div');
+                card.className = 'time-card';
+                card.innerHTML = `
+                    <div class="cycle">${index + 1} цикл</div>
+                    <div class="time">${hours}:${minutes}</div>
+                    <div class="period">${time.getHours() < 12 ? 'утра' : 'вечера'}</div>
+                `;
+                timeGrid.appendChild(card);
+            });
+
+            // Обновляем информационный текст
+            const infoText = document.getElementById('sleepInfo');
+            if (currentMode === 'wakeup') {
+                infoText.innerHTML = `
+                    <p>Чтобы проснуться бодрым в выбранное время, ложитесь в один из указанных интервалов. Учтено время на засыпание (около 15 минут). Полноценный сон должен включать 5-6 полных циклов.</p>
+                `;
+            } else {
+                infoText.innerHTML = `
+                    <p>Если вы ляжете в указанное время, лучше всего просыпаться в один из этих моментов — в конце полного цикла сна. Так вы будете чувствовать себя максимально отдохнувшим.</p>
+                `;
+            }
+        }
+
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Начальный расчет
+        setTimeout(calculateSleep, 500);
+    </script>
+</body>
+</html>

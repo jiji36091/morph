@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Калькулятор ИМТ</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .calculator-panel {
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #5d7b9c;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+        }
+
+        .calculate-btn:hover {
+            background: #5d7b9c;
+            color: #000000;
+        }
+
+        .result-panel {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #5d7b9c;
+        }
+
+        .result-value {
+            font-size: 3rem;
+            color: #5d7b9c;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .result-category {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-range {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #808080;
+        }
+
+        .classification {
+            margin-top: 3rem;
+        }
+
+        .classification table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .classification th {
+            text-align: left;
+            padding: 1rem;
+            color: #5d7b9c;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.3);
+        }
+
+        .classification td {
+            padding: 1rem;
+            color: #a0b0c0;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.1);
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Калькулятор ИМТ</h1>
+        <div class="subtitle">Индекс массы тела</div>
+
+        <div class="calculator-panel">
+            <div class="input-group">
+                <label>РОСТ (см)</label>
+                <input type="number" id="height" value="170" placeholder="170">
+            </div>
+
+            <div class="input-group">
+                <label>ВЕС (кг)</label>
+                <input type="number" id="weight" value="70" placeholder="70">
+            </div>
+
+            <button class="calculate-btn" onclick="calculateBMI()">РАССЧИТАТЬ</button>
+
+            <div class="result-panel" id="result">
+                <div class="result-value" id="bmiValue">22.1</div>
+                <div class="result-category" id="bmiCategory">Нормальная масса тела</div>
+                <div class="result-range">Здоровый диапазон: 18.5 – 24.9</div>
+            </div>
+        </div>
+
+        <div class="classification">
+            <table>
+                <tr>
+                    <th>Категория</th>
+                    <th>ИМТ (кг/м²)</th>
+                </tr>
+                <tr>
+                    <td>Выраженный дефицит массы тела</td>
+                    <td>&lt; 16.0</td>
+                </tr>
+                <tr>
+                    <td>Недостаточная масса тела</td>
+                    <td>16.0 – 18.4</td>
+                </tr>
+                <tr>
+                    <td>Нормальная масса тела</td>
+                    <td>18.5 – 24.9</td>
+                </tr>
+                <tr>
+                    <td>Избыточная масса тела</td>
+                    <td>25.0 – 29.9</td>
+                </tr>
+                <tr>
+                    <td>Ожирение I степени</td>
+                    <td>30.0 – 34.9</td>
+                </tr>
+                <tr>
+                    <td>Ожирение II степени</td>
+                    <td>35.0 – 39.9</td>
+                </tr>
+                <tr>
+                    <td>Ожирение III степени</td>
+                    <td>≥ 40.0</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (!height || !weight) {
+                alert('Введите рост и вес');
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+
+            let category = '';
+            if (bmi < 16.0) category = 'Выраженный дефицит массы тела';
+            else if (bmi < 18.5) category = 'Недостаточная масса тела';
+            else if (bmi < 25.0) category = 'Нормальная масса тела';
+            else if (bmi < 30.0) category = 'Избыточная масса тела';
+            else if (bmi < 35.0) category = 'Ожирение I степени';
+            else if (bmi < 40.0) category = 'Ожирение II степени';
+            else category = 'Ожирение III степени';
+
+            document.getElementById('bmiCategory').textContent = category;
+        }
+
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        // Стиль для анимации
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

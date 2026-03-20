@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Молчание</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .article-content {
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        /* Введение */
+        .intro-box {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 4px solid #5d7b9c;
+            font-size: 1.3rem;
+            color: #ffffff;
+        }
+
+        .intro-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Карточки */
+        .point-card {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .point-card:hover {
+            transform: translateX(5px);
+            background: rgba(93, 123, 156, 0.1);
+        }
+
+        .point-number {
+            font-size: 1rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .point-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .point-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            line-height: 1.7;
+        }
+
+        .point-text strong {
+            color: #5d7b9c;
+        }
+
+        /* Таблица видов молчания */
+        .silence-table {
+            margin: 2rem 0;
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            overflow: hidden;
+        }
+
+        .silence-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+        }
+
+        .silence-row:last-child {
+            border-bottom: none;
+        }
+
+        .silence-header {
+            background: rgba(93, 123, 156, 0.2);
+            font-weight: 600;
+            color: #5d7b9c;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .silence-cell {
+            padding: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .silence-cell:first-child {
+            background: rgba(93, 123, 156, 0.1);
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .silence-cell:last-child {
+            color: #c0d0e0;
+        }
+
+        /* Блок страха */
+        .fear-box {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .fear-title {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .fear-list {
+            list-style: none;
+        }
+
+        .fear-list li {
+            font-family: 'Montserrat', sans-serif;
+            color: #c0d0e0;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .fear-list li::before {
+            content: '•';
+            color: #ff6b6b;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .escape-note {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b;
+            font-style: italic;
+        }
+
+        /* Суть одной фразой */
+        .essence-box {
+            margin: 3rem 0 1rem;
+            padding: 2.5rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+        }
+
+        .essence-box p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .essence-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Премиум блок */
+        .premium-teaser {
+            margin: 3rem 0 1rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(93, 123, 156, 0.2), rgba(0, 0, 0, 0.3));
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .premium-teaser:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(93, 123, 156, 0.3);
+        }
+
+        .premium-teaser p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .premium-teaser span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .premium-teaser small {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 700px) {
+            .silence-row {
+                grid-template-columns: 1fr;
+            }
+            .silence-header {
+                display: none;
+            }
+            .silence-cell {
+                border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Молчание</h1>
+        <div class="subtitle">Тишина как источник силы</div>
+
+        <div class="article-content">
+            <!-- Введение -->
+            <div class="intro-box">
+                <p><strong>Что такое молчание</strong></p>
+                <p>Молчание — это не отсутствие звуков. Это пространство, где мозг перестает перерабатывать внешнее и начинает слышать внутреннее.</p>
+            </div>
+
+            <!-- Почему молчать важно -->
+            <div class="point-card">
+                <div class="point-number">01</div>
+                <div class="point-title">Мозг отдыхает</div>
+                <div class="point-text">Постоянные разговоры, новости, музыка — это информационный шум. Мозг тратит кучу энергии на его обработку. В тишине он перезагружается, как компьютер.</div>
+            </div>
+
+            <div class="point-card">
+                <div class="point-number">02</div>
+                <div class="point-title">Приходят ответы</div>
+                <div class="point-text">В тишине замолкает внутренний диалог — и откуда-то всплывают решения, которые не могли прийти в суете. Не зря говорят: «утро вечера мудренее».</div>
+            </div>
+
+            <div class="point-card">
+                <div class="point-number">03</div>
+                <div class="point-title">Слышишь себя</div>
+                <div class="point-text">Если всё время говорить и слушать других, можно прожить чужую жизнь. Молчание дает шанс услышать свой голос.</div>
+            </div>
+
+            <div class="point-card">
+                <div class="point-number">04</div>
+                <div class="point-title">Энергия не утекает</div>
+                <div class="point-text">Через слова уходит энергия. Особенно через пустые, эмоциональные, оправдательные. Молчание сохраняет силы.</div>
+            </div>
+
+            <div class="point-card">
+                <div class="point-number">05</div>
+                <div class="point-title">Уважение к собеседнику</div>
+                <div class="point-text">Иногда человеку нужно не чтобы ему отвечали, а чтобы его выслушали. Молчание может быть поддержкой круче любых слов.</div>
+            </div>
+
+            <!-- Три вида молчания -->
+            <div class="point-card" style="border-left-color: #5d7b9c;">
+                <div class="point-title">Три вида молчания</div>
+                
+                <div class="silence-table">
+                    <div class="silence-row silence-header">
+                        <div class="silence-cell">Вид</div>
+                        <div class="silence-cell">Что это</div>
+                        <div class="silence-cell">Пример</div>
+                    </div>
+                    <div class="silence-row">
+                        <div class="silence-cell">Пустое</div>
+                        <div class="silence-cell">Нет мыслей, просто тишина</div>
+                        <div class="silence-cell">Медитация, созерцание</div>
+                    </div>
+                    <div class="silence-row">
+                        <div class="silence-cell">Напряженное</div>
+                        <div class="silence-cell">Обида, злость, нежелание говорить</div>
+                        <div class="silence-cell">«Я с тобой не разговариваю»</div>
+                    </div>
+                    <div class="silence-row">
+                        <div class="silence-cell">Глубокое</div>
+                        <div class="silence-cell">Когда слова уже не нужны</div>
+                        <div class="silence-cell">Рядом с близким, в горах, в храме</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Чего боится тот, кто не выносит тишину -->
+            <div class="fear-box">
+                <div class="fear-title">Чего боится тот, кто не выносит тишину</div>
+                <ul class="fear-list">
+                    <li>Остаться наедине с собой</li>
+                    <li>Услышать внутри тревогу или пустоту</li>
+                    <li>Понять, что жизнь — не та</li>
+                </ul>
+                <div class="escape-note">
+                    Если человек постоянно включает фон (телек, подкаст, музыку) — он бежит от себя.
+                </div>
+            </div>
+
+            <!-- Суть одной фразой -->
+            <div class="essence-box">
+                <p><strong>Суть одной фразой</strong></p>
+                <p style="margin-top: 1rem;">Молчание — это не пустота, а место, где рождается ясность. Кто не умеет молчать, тот не слышит себя.</p>
+            </div>
+
+            <!-- Премиум блок -->
+            <div class="premium-teaser" onclick="window.open('https://t.me/Grerkik', '_blank')">
+                <p><span>Конкретнее о молчании</span> в Telegram</p>
+                <small>Нажмите для перехода в канал</small>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

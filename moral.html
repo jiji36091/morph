@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | Мораль</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .article-content {
+            background: rgba(8, 16, 24, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 3rem;
+            border-radius: 10px;
+        }
+
+        /* Введение */
+        .intro-box {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.1);
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .intro-box p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .intro-box strong {
+            color: #5d7b9c;
+        }
+
+        /* Карточки */
+        .point-card {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .point-card:hover {
+            transform: translateX(5px);
+            background: rgba(93, 123, 156, 0.1);
+        }
+
+        .point-number {
+            font-size: 1rem;
+            color: #5d7b9c;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .point-title {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .point-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            line-height: 1.8;
+        }
+
+        .point-text strong {
+            color: #5d7b9c;
+        }
+
+        /* Откуда берется */
+        .origins-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .origin-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .origin-card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-3px);
+        }
+
+        .origin-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .origin-title {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .origin-desc {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.95rem;
+        }
+
+        /* Таблица мозга */
+        .brain-table {
+            margin: 2rem 0;
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            overflow: hidden;
+        }
+
+        .brain-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+        }
+
+        .brain-row:last-child {
+            border-bottom: none;
+        }
+
+        .brain-cell {
+            padding: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .brain-cell:first-child {
+            background: rgba(93, 123, 156, 0.1);
+            font-weight: 600;
+            color: #5d7b9c;
+        }
+
+        .brain-cell:last-child {
+            color: #c0d0e0;
+        }
+
+        .compass-note {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(93, 123, 156, 0.15);
+            border-left: 3px solid #5d7b9c;
+            font-style: italic;
+        }
+
+        /* Три типа людей */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .type-card.principle {
+            border-left: 4px solid #5d7b9c;
+        }
+
+        .type-card.flexible {
+            border-left: 4px solid #ffaa00;
+        }
+
+        .type-card.broken {
+            border-left: 4px solid #808080;
+        }
+
+        .type-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .type-card.principle .type-title {
+            color: #5d7b9c;
+        }
+
+        .type-card.flexible .type-title {
+            color: #ffaa00;
+        }
+
+        .type-card.broken .type-title {
+            color: #808080;
+        }
+
+        .type-desc {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .type-pros, .type-cons {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .type-pros {
+            color: #5d7b9c;
+        }
+
+        .type-cons {
+            color: #ff6b6b;
+        }
+
+        /* Когда компас ломается */
+        .break-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        .break-card {
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .break-card:hover {
+            border-color: #ff6b6b;
+        }
+
+        .break-title {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .break-desc {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+        }
+
+        /* Как настроить */
+        .fix-list {
+            margin: 2rem 0;
+        }
+
+        .fix-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .fix-item:hover {
+            transform: translateX(5px);
+        }
+
+        .fix-question {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .fix-answer {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+        }
+
+        .golden-rule {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(93, 123, 156, 0.15);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+        /* Суть одной фразой */
+        .essence-box {
+            margin: 3rem 0 1rem;
+            padding: 2.5rem;
+            background: rgba(93, 123, 156, 0.2);
+            border: 2px solid #5d7b9c;
+            text-align: center;
+        }
+
+        .essence-box p {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .essence-box strong {
+            color: #5d7b9c;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: #2a4a6a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 800px) {
+            .origins-grid, .types-grid, .break-grid {
+                grid-template-columns: 1fr;
+            }
+            .brain-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .article-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / Мораль</h1>
+        <div class="subtitle">Внутренний компас</div>
+
+        <div class="article-content">
+            <!-- Введение -->
+            <div class="intro-box">
+                <p><strong>Что такое мораль простыми словами</strong></p>
+                <p style="margin-top: 1rem;">Мораль — это внутренний фильтр, который делит всё на «хорошо» и «плохо». Даже если никто не видит и не накажет.</p>
+                <p style="margin-top: 0.5rem;">Это не список правил, а чувство: «так можно, а так нельзя». У кого-то оно жесткое, у кого-то гибкое, у кого-то отсутствует.</p>
+            </div>
+
+            <!-- Откуда она берется -->
+            <div class="point-title">Откуда она берется</div>
+            
+            <div class="origins-grid">
+                <div class="origin-card">
+                    <div class="origin-icon">👪</div>
+                    <div class="origin-title">От родителей</div>
+                    <div class="origin-desc">Первые 5 лет. Что хвалили — то хорошо. Что ругали — то плохо. Это въедается в подкорку.</div>
+                </div>
+                <div class="origin-card">
+                    <div class="origin-icon">🏫</div>
+                    <div class="origin-title">От среды</div>
+                    <div class="origin-desc">Школа, двор, компания. Свои правила: у гопников одни понятия, у хипстеров другие.</div>
+                </div>
+                <div class="origin-card">
+                    <div class="origin-icon">📿</div>
+                    <div class="origin-title">От культуры и религии</div>
+                    <div class="origin-desc">«Не убий», «не укради», «помоги слабому» — шаблоны, которые общество штампует веками.</div>
+                </div>
+                <div class="origin-card">
+                    <div class="origin-icon">🧠</div>
+                    <div class="origin-title">От мозга (биология)</div>
+                    <div class="origin-desc">Есть зоны, которые отвечают за эмпатию. Если они повреждены — морали нет (психопаты).</div>
+                </div>
+            </div>
+
+            <!-- Внутренний компас -->
+            <div class="point-card">
+                <div class="point-title">Внутренний компас — как он устроен</div>
+                <div class="point-text">
+                    Это не магия, а работа трех отделов мозга:
+                </div>
+
+                <div class="brain-table" style="margin-top: 1.5rem;">
+                    <div class="brain-row">
+                        <div class="brain-cell">Префронтальная кора</div>
+                        <div class="brain-cell">Думает: «Что будет, если я украду? Посадят? А если никто не узнает?»</div>
+                    </div>
+                    <div class="brain-row">
+                        <div class="brain-cell">Лимбическая система</div>
+                        <div class="brain-cell">Чувствует: стыд, вину, гордость. «Мне противно это делать» или «кайф, что помог».</div>
+                    </div>
+                    <div class="brain-row">
+                        <div class="brain-cell">Зеркальные нейроны</div>
+                        <div class="brain-cell">Ставят на место другого: «А каково было бы мне, если бы у меня украли?»</div>
+                    </div>
+                </div>
+
+                <div class="compass-note">
+                    <p>Компас работает, когда эти три отдела в связке. Если один отвалился — человек делает гадости и спит спокойно.</p>
+                </div>
+            </div>
+
+            <!-- Три типа людей -->
+            <div class="point-title">Три типа людей по отношению к морали</div>
+            
+            <div class="types-grid">
+                <div class="type-card principle">
+                    <div class="type-title">Принципиальные</div>
+                    <div class="type-desc">Есть правила, которые нельзя нарушать никогда. Даже если это спасет жизнь. Даже если никто не узнает.</div>
+                    <div class="type-pros">✓ На них можно положиться</div>
+                    <div class="type-cons">✗ Бывают жесткими и безжалостными к тем, кто споткнулся</div>
+                </div>
+
+                <div class="type-card flexible">
+                    <div class="type-title">Гибкие</div>
+                    <div class="type-desc">Смотрят по ситуации. Можно соврать, чтобы спасти человека. Можно нарушить закон, если он дурацкий.</div>
+                    <div class="type-pros">✓ Умеют договариваться, меньше конфликтов</div>
+                    <div class="type-cons">✗ Можно прогнуться там, где надо было стоять</div>
+                </div>
+
+                <div class="type-card broken">
+                    <div class="type-title">Без компаса</div>
+                    <div class="type-desc">Понятия «стыд» и «вина» либо отсутствуют, либо очень слабые. Есть только «выгодно — невыгодно».</div>
+                    <div class="type-desc" style="margin-top: 0.5rem;">Это не всегда плохие люди. Иногда просто сломанные или недополучившие в детстве.</div>
+                </div>
+            </div>
+
+            <!-- Когда компас ломается -->
+            <div class="point-card">
+                <div class="point-title">Когда компас ломается</div>
+                
+                <div class="break-grid">
+                    <div class="break-card">
+                        <div class="break-title">Стадный инстинкт</div>
+                        <div class="break-desc">В толпе люди делают то, что никогда не сделали бы одни (погромы, травля).</div>
+                    </div>
+                    <div class="break-card">
+                        <div class="break-title">Приказ авторитета</div>
+                        <div class="break-desc">Эксперимент Милгрэма: обычные люди били током других, потому что «ученый сказал».</div>
+                    </div>
+                    <div class="break-card">
+                        <div class="break-title">Выживание</div>
+                        <div class="break-desc">В голодную смерть мораль отключается у многих.</div>
+                    </div>
+                    <div class="break-card">
+                        <div class="break-title">Психопатия</div>
+                        <div class="break-desc">Мозг просто не чувствует чужую боль.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Как настроить компас -->
+            <div class="point-title">Как настроить компас, если сбился</div>
+            
+            <div class="fix-list">
+                <div class="fix-item">
+                    <div class="fix-question">Вопрос «А каково мне?»</div>
+                    <div class="fix-answer">Поставь себя на место того, кому делаешь больно. Если внутри екает — компас жив.</div>
+                </div>
+                <div class="fix-item">
+                    <div class="fix-question">Трехдневное правило</div>
+                    <div class="fix-answer">Не принимай важных моральных решений в гневе, усталости или эйфории. Переспи.</div>
+                </div>
+                <div class="fix-item">
+                    <div class="fix-question">Референсная группа</div>
+                    <div class="fix-answer">Держи в голове образ человека, чье мнение для тебя важно (отец, учитель, кумир). Спроси себя: «А он бы так поступил?».</div>
+                </div>
+            </div>
+
+            <!-- Золотое правило -->
+            <div class="golden-rule">
+                <p>Золотое правило: Не делай другим того, чего не хочешь себе.</p>
+                <p style="font-size: 1rem; margin-top: 0.5rem; color: #5d7b9c;">Работает 2000 лет, потому что база.</p>
+            </div>
+
+            <!-- Суть одной фразой -->
+            <div class="essence-box">
+                <p><strong>Суть одной фразой</strong></p>
+                <p style="margin-top: 1rem;">Мораль — это программа, которую загрузили в детстве, но переписать ее можно только самому, когда никто не видит.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

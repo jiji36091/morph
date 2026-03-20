@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORPHO | 7 дней детокса от кортизола</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #5d7b9c;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+        }
+
+        h1 span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .progress-panel {
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: #5d7b9c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .progress-stats {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-fill {
+            height: 4px;
+            background: #5d7b9c;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin: 2rem 0;
+        }
+
+        .day-card {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .day-card:hover {
+            border-color: #5d7b9c;
+        }
+
+        .day-card.completed {
+            background: rgba(93, 123, 156, 0.2);
+            border-color: #5d7b9c;
+        }
+
+        .day-number {
+            font-size: 1.2rem;
+            color: #5d7b9c;
+            margin-bottom: 0.3rem;
+        }
+
+        .day-status {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: #808080;
+        }
+
+        .task-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .task-title {
+            font-size: 1.5rem;
+            color: #5d7b9c;
+            margin-bottom: 1rem;
+        }
+
+        .task-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .task-list li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .task-list li::before {
+            content: '•';
+            color: #5d7b9c;
+            position: absolute;
+            left: 0;
+        }
+
+        .complete-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .complete-btn:hover {
+            background: #5d7b9c;
+            color: #000000;
+        }
+
+        .complete-btn.completed {
+            background: #5d7b9c;
+            color: #000000;
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .reset-btn {
+            margin-left: 1rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #ff6b6b;
+            color: #000000;
+        }
+
+        .info-section {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-left: 2px solid #5d7b9c;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 4rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .days-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <div class="container">
+        <a href="../index.html" class="back-link">← На главную</a>
+        
+        <h1><span>MORPHO</span> / 7 дней детокса от кортизола</h1>
+        <div class="subtitle">Снижение уровня стресса за одну неделю</div>
+
+        <div class="progress-panel">
+            <div class="progress-header">
+                <span class="progress-title">ВАШ ПРОГРЕСС</span>
+                <span class="progress-stats" id="progressStats">0/7 дней</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+            <button class="reset-btn" onclick="resetProgress()">СБРОСИТЬ ПРОГРЕСС</button>
+        </div>
+
+        <div class="days-grid" id="daysGrid">
+            <!-- Дни будут созданы скриптом -->
+        </div>
+
+        <div class="task-card" id="taskCard">
+            <div class="task-title" id="taskTitle">День 1: Осознание триггеров</div>
+            <ul class="task-list" id="taskList">
+                <li>Запишите все ситуации, которые вызывают у вас стресс</li>
+                <li>Определите топ-3 главных источника стресса</li>
+                <li>Практикуйте глубокое дыхание 3 раза по 5 минут</li>
+            </ul>
+            <button class="complete-btn" id="completeBtn" onclick="completeCurrentDay()">ОТМЕТИТЬ ВЫПОЛНЕННЫМ</button>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>Почему это важно</h3>
+                <p>Хронически повышенный кортизол приводит к набору веса, нарушению сна, снижению иммунитета и когнитивных функций. Детокс помогает восстановить чувствительность рецепторов.</p>
+            </div>
+            <div class="info-card">
+                <h3>Ожидаемый результат</h3>
+                <p>Снижение уровня кортизола на 15-20%, улучшение качества сна, повышение энергии в первой половине дня, снижение тревожности.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+        </div>
+    </div>
+
+    <script>
+        // Данные для каждого дня
+        const daysData = [
+            {
+                title: "Осознание триггеров",
+                tasks: [
+                    "Запишите все ситуации, которые вызывают у вас стресс",
+                    "Определите топ-3 главных источника стресса",
+                    "Практикуйте глубокое дыхание 3 раза по 5 минут"
+                ]
+            },
+            {
+                title: "Утренний ритуал",
+                tasks: [
+                    "Проснитесь без будильника (или с рассветным светом)",
+                    "Не проверяйте телефон первый час после пробуждения",
+                    "Сделайте 10-минутную растяжку",
+                    "Контрастный душ"
+                ]
+            },
+            {
+                title: "Питание и кортизол",
+                tasks: [
+                    "Исключите кофеин до 10:00",
+                    "Добавьте магний в рацион (орехи, зелень, гречка)",
+                    "Пейте достаточное количество воды",
+                    "Уменьшите потребление сахара"
+                ]
+            },
+            {
+                title: "Движение и стресс",
+                tasks: [
+                    "30 минут аэробной нагрузки (ходьба, бег, плавание)",
+                    "Не тренируйтесь до истощения",
+                    "Практикуйте растяжку вечером"
+                ]
+            },
+            {
+                title: "Цифровой детокс",
+                tasks: [
+                    "Не используйте гаджеты за 2 часа до сна",
+                    "Отключите уведомления в мессенджерах",
+                    "Проведите час без экранов днем"
+                ]
+            },
+            {
+                title: "Природа и восстановление",
+                tasks: [
+                    "Проведите минимум час на природе",
+                    "Практикуйте заземление (ходите босиком)",
+                    "Дышите свежим воздухом"
+                ]
+            },
+            {
+                title: "Интеграция",
+                tasks: [
+                    "Проанализируйте изменения за неделю",
+                    "Составьте план поддержания низкого кортизола",
+                    "Запланируйте регулярные практики на будущее"
+                ]
+            }
+        ];
+
+        let currentDay = 1;
+        let completedDays = JSON.parse(localStorage.getItem('cortisolDetox')) || [];
+
+        function renderDays() {
+            const grid = document.getElementById('daysGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 1; i <= 7; i++) {
+                const day = document.createElement('div');
+                day.className = `day-card ${completedDays.includes(i) ? 'completed' : ''}`;
+                day.onclick = () => selectDay(i);
+                day.innerHTML = `
+                    <div class="day-number">День ${i}</div>
+                    <div class="day-status">${daysData[i-1].title}</div>
+                `;
+                grid.appendChild(day);
+            }
+
+            updateProgress();
+        }
+
+        function selectDay(day) {
+            currentDay = day;
+            document.getElementById('taskTitle').textContent = `День ${day}: ${daysData[day-1].title}`;
+            
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = daysData[day-1].tasks.map(task => `<li>${task}</li>`).join('');
+
+            const btn = document.getElementById('completeBtn');
+            if (completedDays.includes(day)) {
+                btn.textContent = 'ВЫПОЛНЕНО';
+                btn.classList.add('completed');
+                btn.disabled = true;
+            } else {
+                btn.textContent = 'ОТМЕТИТЬ ВЫПОЛНЕННЫМ';
+                btn.classList.remove('completed');
+                btn.disabled = false;
+            }
+        }
+
+        function completeCurrentDay() {
+            if (!completedDays.includes(currentDay)) {
+                completedDays.push(currentDay);
+                localStorage.setItem('cortisolDetox', JSON.stringify(completedDays));
+                renderDays();
+                selectDay(currentDay);
+                updateProgress();
+            }
+        }
+
+        function resetProgress() {
+            if (confirm('Сбросить весь прогресс?')) {
+                completedDays = [];
+                localStorage.removeItem('cortisolDetox');
+                renderDays();
+                selectDay(1);
+            }
+        }
+
+        function updateProgress() {
+            const stats = document.getElementById('progressStats');
+            const bar = document.getElementById('progressBar');
+            const percent = (completedDays.length / 7) * 100;
+            stats.textContent = `${completedDays.length}/7 дней`;
+            bar.style.width = percent + '%';
+        }
+
+        // Инициализация
+        renderDays();
+        selectDay(1);
+
+        // Фоновые частицы
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = (Math.random() * 5 + 1) + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animation = `float ${Math.random() * 15 + 15}s linear infinite`;
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 20000);
+        }, 300);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                100% { transform: translateY(-200px) translateX(50px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
